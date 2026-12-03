@@ -966,6 +966,8 @@ function padlet(){
 }
 const mapUrl = c => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.n + ", " + c.a);
 function msgUrl(c, text){ return c.tel ? "https://wa.me/" + c.tel.replace("+","") + "?text=" + encodeURIComponent(text) : c.mail ? "mailto:" + c.mail + "?subject=" + encodeURIComponent("MDR3208") + "&body=" + encodeURIComponent(text) : "#"; }
+// who a supervisor's message is from: the lecturer they chose, or the site supervisor at their clinic
+const supWho = () => S.role === "acad" ? (S.meL || "a lecturer") : (S.meC ? "the site supervisor at " + S.meC : "a site supervisor");
 function who(){ const p = []; if (S.name) p.push(S.name); if (S.group) p.push("MDR3208 Group " + S.group + (S.sub ? ", sub-group " + S.sub : "")); return (S.name ? "" : "a student from ") + (p.join(", ") || "MDR3208"); }
 const normTel = v => { const d = String(v || "").replace(/[^0-9]/g, ""); if (d.length < 9) return ""; return d.startsWith("60") ? "+" + d : d.startsWith("0") ? "+6" + d : "+" + d; };
 const showTel = t => { const d = t.replace(/^\+60/, "0"); return /^03/.test(d) ? d.replace(/^(03)(\d{4})(\d{4})$/, "$1-$2 $3") : d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2 $3"); };
@@ -1318,14 +1320,14 @@ function fixItems(){
       ${mSup(`Good day Dr, this is ${me}. I have a problem I would like to raise: `)}</div>${three}`]);
   else items.push(
     ["A student is absent, late or worrying me", `<p>Tell the coordinator the same day. Early notice lets us help the student before it affects the result.</p>
-      <div class="row wrapx">${m(C.coordinator, `Good day Prof Chew, this is ${S.name || (S.role === "acad" ? "a lecturer" : "a site supervisor")} for MDR3208. I would like to raise a concern about a student seen on ${t}: `, "Message the coordinator")}${call(C.coordinator)}</div>`]);
+      <div class="row wrapx">${m(C.coordinator, `Good day Prof Chew, this is ${supWho()} for MDR3208. I would like to raise a concern about a student seen on ${t}: `, "Message the coordinator")}${call(C.coordinator)}</div>`]);
   if (S.role === "acad") items.push(
     ["I cannot make a precepting or presentation slot", `<p>Tell the coordinator as early as you can so the slot can be covered and the students told.</p>
-      <div class="row wrapx">${m(C.coordinator, `Good day Prof Chew, this is ${S.name || "a lecturer"} for MDR3208. I am unable to make my slot on `, "Message the coordinator")}</div>`]);
+      <div class="row wrapx">${m(C.coordinator, `Good day Prof Chew, this is ${supWho()} for MDR3208. I am unable to make my slot on `, "Message the coordinator")}</div>`]);
   else if (!sup) items.push(
     ["I will be away on a clinic day", `<p>Tell the coordinator as early as you can, and say whether it is the morning, the afternoon or the whole day, so the students can be redirected.</p>
       <p>Only the named site supervisor can sign attendance. A colleague cannot sign in your place, and a session you miss cannot be claimed.</p>
-      <div class="row wrapx">${m(C.coordinator, `Good day Prof Chew, this is ${S.name || "a site supervisor"} for MDR3208. I will be away on `, "Message the coordinator")}</div>`],
+      <div class="row wrapx">${m(C.coordinator, `Good day Prof Chew, this is ${supWho()} for MDR3208. I will be away on `, "Message the coordinator")}</div>`],
     ["Claim form, payment or appointment letter", `<p>Your claim is worked out from the sessions you signed on the students' attendance sheets, with morning and afternoon counted separately. Students bring one claim form for each clinic. Sign it before the group leaves.</p>
       <p>For the appointment letter or a payment query, contact the course assistant, Puan Fatin.</p><div class="row wrapx">${call(C.admin)}</div>`]);
   return items;
@@ -1835,8 +1837,7 @@ function vSettings(){
     ${st ? `<section class="card"><h2>My posting</h2>${S.rec ? `<p><b>${esc(S.rec.name)}</b><br>Group ${S.rec.group}, sub-group ${S.rec.sub}</p><div class="row wrapx"><button class="btn sm" data-act="myp">Show My posting</button><button class="btn sm alt" data-act="forgetMe">This is not me</button></div>`
         : S.group ? `<p>${S.name ? `<b>${esc(S.name)}</b><br>` : ""}Group ${S.group}${S.sub ? ", sub-group " + S.sub : ""}, entered by hand.</p><div class="row wrapx"><button class="btn sm" data-act="more" data-v="me">Edit my details</button></div>`
         : `<p>The app does not know who you are yet.</p><button class="btn sm" data-act="more" data-v="me">Identify yourself</button>`}</section>`
-      : (S.role === "acad" ? lecPick(true) : clinicPick(true)) + `<section class="card"><label class="f" for="nm" style="margin-top:0">Name for messages (optional)</label><input id="nm" type="text" data-k="name" value="${esc(S.name)}" autocomplete="name">
-        <p class="muted">Used only to start messages for you.</p></section>`}
+      : ""}
     <section class="card"><h2>Text size</h2><p class="muted" style="margin:0">Smaller text fits more on the screen. It changes this phone only.</p>
       <div class="seg fs" role="group" aria-label="Text size">${FONT_SIZES.map(([f,l]) => `<button data-act="fs" data-v="${f}" aria-pressed="${(S.fs || 1) === f}"><span style="font-size:${f}rem">Aa</span><small>${l}</small></button>`).join("")}</div>
       <p style="margin:10px 0 0">This is how text looks at this size.</p></section>
