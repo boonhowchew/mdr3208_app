@@ -2997,6 +2997,8 @@ document.addEventListener("click", async ev => {
   if (a === "unsee"){ seenSet(b.dataset.u, false); return; }
   if (a === "ttUnlock"){ const code = $("#ttc").value; UI.tmp.ttc = code; b.disabled = true; b.textContent = "Opening"; const ok = await unlockTT(code);
     if (ok){ S.ttCode = code; UI.ttErr = ""; UI.tmp.ttc = ""; save(); } else UI.ttErr = code.trim() ? "That passcode did not open it. Check it with the coordinator." : "Type the department passcode."; render(); }
+  else if (a === "theme"){ S.theme = b.dataset.v; save(); applyTheme(); render(); }
+  else if (a === "fs"){ S.fs = Number(b.dataset.v); save(); applyTheme(); render(); }
   else if (a === "ttLock"){ S.ttCode = ""; UI.tt = null; UI.ttTried = false; UI.ttErr = ""; save(); render(); toast("Your load is locked on this phone"); }
   else if (a === "meC"){ change(() => { S.meC = v; }); window.scrollTo(0,0); }
   else if (a === "meX"){ change(() => { if (S.role === "acad"){ if (S.name === S.meL) S.name = ""; S.meL = ""; } else S.meC = ""; }); }
