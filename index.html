@@ -466,6 +466,14 @@ h4{font-family:var(--display);font-size:1rem;margin:14px 0 2px}
 .slm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.8rem;color:var(--ink);opacity:.8;padding:0 0 7px}
 .slm .lnk{background:none;border:0;padding:4px 0;font:inherit;font-weight:700;text-decoration:underline;color:var(--ink);cursor:pointer;min-height:32px}
 .seensum{margin:0 0 12px;font-size:.92rem}.seensum i{display:block;height:8px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.seensum em{display:block;height:100%;background:var(--e2,var(--sel));border-radius:99px}
+.rtop{margin:0 0 14px}.rtop .tms{margin-top:4px}
+.vdays{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:6px}.vdays li{border:1px solid var(--soft);border-radius:10px;padding:8px 10px;background:var(--card)}
+.vdh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.vt{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin-top:4px;font-size:.9rem}.vt span{color:var(--ink);opacity:.7}
+.vwarn{margin-top:4px;font-size:.88rem;font-weight:600;color:var(--stamp,#a80f35)}.vdays li.cl0{border-color:var(--stamp,#a80f35)}
+.vclose{display:inline-block;margin-top:4px;font-size:.8rem;color:var(--ink);opacity:.8;text-decoration:underline}
+.hacex{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--sel) 10%,var(--card));border:1px solid var(--soft);font-size:.92rem}
+.navback{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.navback span{font-size:1.1rem;line-height:1}.navback:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .hacov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}.hacbox{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;max-width:min(640px,94vw);max-height:92vh;overflow:auto}.hacbox canvas{display:block;width:min(600px,86vw,62vh);height:auto;aspect-ratio:1;margin:0 auto 10px;border-radius:22px}.hacbox p{font-size:.92rem;margin:0 0 12px}.hacb p{margin:4px 0 0;font-size:.92rem}
 .cimg{float:right;width:64px;height:96px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px;border:1px solid var(--line)}
 .mtd{display:grid;grid-template-columns:max-content 1fr;gap:5px 10px;margin:0;font-size:.92rem;align-items:baseline}.mtd dt{color:var(--ink2);font-size:.85rem}.mtd dd{margin:0;min-width:0}.mtd .pill{font-size:max(10px,.72rem);padding:1px 8px}
@@ -683,7 +691,7 @@ const DRUG_LINKS = [
 ];
 // Lecture materials and learning resources, as listed on the MDR3208 Google Site.
 const LECT_MAT = {
-  L2: [["Watch the recorded lecture", "https://www.youtube.com/watch?v=55O8_aKfiBs"]],
+  L2: [["Slides (PDF)", "https://drive.google.com/file/d/1bwpDVhWXl3DwqCFSzqJD1e0d3hHzFgYC/view"], ["Watch the recorded lecture", "https://www.youtube.com/watch?v=55O8_aKfiBs"]],
   L3: [["Slides (PDF)", "https://drive.google.com/file/d/1rBSbnCcCIMM5K0QToF_gu-ZyorDr-Llb/view"], ["Slides (PowerPoint)", "https://drive.google.com/file/d/1RzLmySGwXS6WaZHgHkZNJgrqlYkBOaVH/view"]],
   L4: [["Slides (PDF)", "https://drive.google.com/file/d/17KpH_5Ngf3-ulZydh2JQy1n2Ln2bPz6D/view"], ["Slides (PowerPoint)", "https://drive.google.com/file/d/10QI5X2swj7sAFrmcrlqEJPYyEUxNpE4E/view"]],
   L5: [["Slides (PDF)", "https://drive.google.com/file/d/1vlzm4MtvlllG9-MQW-IYw-2GY3trW0c5/view"], ["Slides with audio (PowerPoint)", "https://drive.google.com/file/d/1ijYaEUD0CCmhN1Vicv_gD1XjkfRaEi-M/view"]]
@@ -1391,6 +1399,29 @@ function acadBlock(){
   const m = S.acad && !S.acad.other && ACAD_STAFF.find(x => x[0] === S.acad.n);
   return m ? `${staffHead(m)}${acadCard(true)}` : acadCard();
 }
+/* ---------- the Family Medicine Specialist Clinic at HSAAS and its two family medicine specialists ---------- */
+// From the HSAAS Department of Family Medicine pages and its list of specialists (hospital website, checked 3 December 2026). Photos: HSAAS specialist page.
+const FMC_SPEC = [
+  ["Dr Nuraida Baharuddin", "Nuraida", "nuraida.baharuddin@upm.edu.my", "MBBChBAO (Ire), MAFP/FRACGP", "data:image/webp;base64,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"],
+  ["Dr Md Parvez Eusof Izzudin", "Parvez", "parvez.izzudin@upm.edu.my", "MB, BCh, MAFP, FRACGP", "data:image/webp;base64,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"]];
+const FMC_URL = "https://hsaas.upm.edu.my/jabatan/department_of_family_medicine-11263", FMC_SPEC_URL = "https://hsaas.upm.edu.my/jabatan/jabatan_perubatan_keluarga/pakar-57371?L=en";
+function vFmc(){
+  const c = CLINICS.find(x => x.t === "fmc"), t = iso(now());
+  const picDays = k => Object.keys(PIC).filter(d => PIC[d][0] === k && d >= t).sort();
+  const spec = ([n, k, mail, q, img]) => { const ds = picDays(k);
+    return `<section class="card staff"><div class="sf"><a class="ph" href="${FMC_SPEC_URL}" target="_blank" rel="noopener" aria-label="${esc(n)}, HSAAS specialist page"><span>${esc(initials(n))}</span><img src="${img}" alt=""></a>
+      <div class="si"><a class="sn" href="${FMC_SPEC_URL}" target="_blank" rel="noopener">${esc(n)}</a><div class="muted">Family Medicine Specialist, Hospital Sultan Abdul Aziz Shah</div><div class="muted sq">${esc(q)}</div></div>
+      <div class="sx"><a class="lk" href="mailto:${mail}?subject=${encodeURIComponent("MDR3208")}">${esc(mail)}</a></div></div>
+      ${ds.length ? `<p class="muted" style="margin:8px 0 0">Person in charge at the FMC on ${andList(ds.slice(0, 6).map(d => { const x = pd(d); return DOW[x.getDay()].slice(0, 3) + " " + fmtS(x); }))}${ds.length > 6 ? " and more" : ""}.</p>` : ""}</section>`; };
+  return `<h1>Family Medicine Specialist Clinic, HSAAS</h1>
+    <p class="lede">The university hospital's family medicine clinic, where precepting happens. It sees outpatients of all ages and gives holistic, evidence-based care: preventing disease, treating acute and chronic illness, counselling on a healthy lifestyle and rehabilitation in the community. It runs a weight management programme with the dietetics and rehabilitation teams, and tailors care to each person's own risks.</p>
+    <section class="card"><div class="chd"><div class="cht"><b>${esc(c.n)}</b><div class="muted">${esc(c.a)}</div><div class="muted">Department phone 03-9769 9369</div></div>${clinicPic(c.n)}</div>
+      ${c.tip ? `<p class="note">${esc(c.tip)}</p>` : ""}
+      <div class="acts"><a class="btn sm" href="${mapUrl(c)}" target="_blank" rel="noopener">Directions</a>${clinicLinks(c.n)}</div></section>
+    <h2 style="margin:18px 0 8px">Family medicine specialists</h2><p class="muted" style="margin:0 0 10px">The clinic's two hospital family medicine specialists. They also take turns as the person in charge at the FMC with the department's lecturers.</p>
+    ${FMC_SPEC.map(spec).join("")}
+    <p class="muted">From the HSAAS Department of Family Medicine pages, December 2026. <a href="${FMC_SPEC_URL}" target="_blank" rel="noopener">See all the hospital's family medicine specialists</a>.</p>`;
+}
 function vAcadStaff(){
   const st = isStudent(), mineN = st && S.acad && !S.acad.other ? S.acad.n : "", mine = ACAD_STAFF.find(x => x[0] === mineN);
   const myCard = !st ? "" : mine
@@ -1408,22 +1439,23 @@ const CLINIC_LINKS = {"Family Medicine Specialist Clinic, HSAAS": [["Website", "
 // Opening hours and when students arrive and leave. KK hours are the government clinics' standard hours.
 // GP hours are from each clinic's Google Maps listing (2 December 2026), pending the clinics' own confirmation.
 // Rule: arrive after the clinic opens, never before. GPs near UPM: leave at 5 pm or later; other GPs: 4.30 pm or later.
-const KK_TIMES = {h:"Monday to Friday, 8 am to 5 pm", arr:"By 8 am", lv:"Between 4.30 and 5 pm. Now and then a little earlier, but never before 4 pm"};
+const KK_TIMES = {wk:[null,[[8,17]],[[8,17]],[[8,17]],[[8,17]],[[8,17]],null], h:"Monday to Friday, 8 am to 5 pm", arr:"By 8 am", lv:"Between 4.30 and 5 pm. Now and then a little earlier, but never before 4 pm"};
 const SITE_TIMES = {
-  "Klinik Jamaeton": {h:"Monday to Saturday, 9 am to 10 pm. Closed on Sunday", arr:"At 9 am, when it opens. Not before", lv:"5 pm or later", near:1},
-  "Klinik dan Surgeri Guna": {h:"Every day, 8 am to midnight", arr:"Ideally at 8 am, when it opens. Any time up to 9 am if travel needs it", lv:"5 pm or later", near:1},
-  "Ace Clinic (Olive Hill)": {h:"Monday and Tuesday 9 am to 1 pm, 2 to 9.30 pm. Wednesday to Friday 9 am to 1 pm, 2 to 6 pm. Saturday 8.30 am to 1 pm, 2 to 5.30 pm. Closed on Sunday", arr:"At 9 am, when it opens. Not before", lv:"5 pm or later", lunch:1, near:1},
-  "Poliklinik An-Nur, Bandar Teknologi Kajang": {h:"Open 24 hours", arr:"By 9 am", lv:"4.30 pm or later"},
-  "Klinik Dr Adibah": {h:"Monday to Friday, 9 am to 10 pm. Closed at weekends", arr:"At 9 am, when it opens. Not before", lv:"4.30 pm or later"},
-  "Klinik Deena": {h:"Monday to Friday 8.30 am to 1 pm, 2 to 7 pm, 8 to 10 pm. Weekends from 9 am", arr:"Between 8.30 am, when it opens, and 9 am", lv:"4.30 pm or later", lunch:1},
-  "Poliklinik dan Surgery Seapark": {h:"Monday to Friday 8.30 am to 1 pm, 2 to 4.30 pm, 5.30 to 7 pm. Saturday 9 am to 1 pm, 2 to 3 pm", arr:"Between 8.30 am, when it opens, and 9 am", lv:"4.30 pm, when the afternoon session ends", lunch:1},
-  "Klinik Kumpulan Medic": {h:"Monday to Friday 8.30 am to 7 pm. Saturday 8.30 am to 1 pm. Sunday 9 am to 12 noon", arr:"Between 8.30 am, when it opens, and 9 am", lv:"4.30 pm or later"}
+  "Klinik Jamaeton": {wk:[null,[[9,22]],[[9,22]],[[9,22]],[[9,22]],[[9,22]],[[9,22]]], h:"Monday to Saturday, 9 am to 10 pm. Closed on Sunday", arr:"Between 8 and 9 am. Faculty transport often brings them before the clinic opens at 9 am", lv:"5 pm or later", near:1, early:1},
+  "Klinik dan Surgeri Guna": {wk:[[[8,24]],[[8,24]],[[8,24]],[[8,24]],[[8,24]],[[8,24]],[[8,24]]], h:"Every day, 8 am to midnight", arr:"Ideally at 8 am, when it opens. Any time up to 9 am if travel needs it", lv:"5 pm or later", near:1, early:1},
+  "Ace Clinic (Olive Hill)": {wk:[null,[[9,13],[14,21.5]],[[9,13],[14,21.5]],[[9,13],[14,18]],[[9,13],[14,18]],[[9,13],[14,18]],[[8.5,13],[14,17.5]]], h:"Monday and Tuesday 9 am to 1 pm, 2 to 9.30 pm. Wednesday to Friday 9 am to 1 pm, 2 to 6 pm. Saturday 8.30 am to 1 pm, 2 to 5.30 pm. Closed on Sunday", arr:"Between 8 and 9 am. Faculty transport often brings them before the clinic opens at 9 am", lv:"5 pm or later", lunch:1, near:1, early:1},
+  "Poliklinik An-Nur, Bandar Teknologi Kajang": {wk:[[[0,24]],[[0,24]],[[0,24]],[[0,24]],[[0,24]],[[0,24]],[[0,24]]], h:"Open 24 hours", arr:"By 9 am", lv:"4.30 pm or later"},
+  "Klinik Dr Adibah": {wk:[null,[[9,22]],[[9,22]],[[9,22]],[[9,22]],[[9,22]],null], h:"Monday to Friday, 9 am to 10 pm. Closed at weekends", arr:"At 9 am, when it opens", lv:"4.30 pm or later"},
+  "Klinik Deena": {wk:[[[9,13]],[[8.5,13],[14,19],[20,22]],[[8.5,13],[14,19],[20,22]],[[8.5,13],[14,19],[20,22]],[[8.5,13],[14,19],[20,22]],[[8.5,13],[14,19],[20,22]],[[9,13]]], h:"Monday to Friday 8.30 am to 1 pm, 2 to 7 pm, 8 to 10 pm. Weekends from 9 am", arr:"Between 8.30 am, when it opens, and 9 am", lv:"4.30 pm or later", lunch:1},
+  "Poliklinik dan Surgery Seapark": {wk:[null,[[8.5,13],[14,16.5],[17.5,19]],[[8.5,13],[14,16.5],[17.5,19]],[[8.5,13],[14,16.5],[17.5,19]],[[8.5,13],[14,16.5],[17.5,19]],[[8.5,13],[14,16.5],[17.5,19]],[[9,13],[14,15]]], h:"Monday to Friday 8.30 am to 1 pm, 2 to 4.30 pm, 5.30 to 7 pm. Saturday 9 am to 1 pm, 2 to 3 pm", arr:"Between 8.30 am, when it opens, and 9 am", lv:"4.30 pm, when the afternoon session ends. Never before 4 pm", lunch:1, far:1},
+  "Klinik Kumpulan Medic": {wk:[[[9,12]],[[8.5,19]],[[8.5,19]],[[8.5,19]],[[8.5,19]],[[8.5,19]],[[8.5,13]]], h:"Monday to Friday 8.30 am to 7 pm. Saturday 8.30 am to 1 pm. Sunday 9 am to 12 noon", arr:"Between 8.30 am, when it opens, and 9 am", lv:"Officially 5 pm. 4.30 pm is fine for the long trip back to UPM, but never before 4 pm", far:1}
 };
 const siteTimes = c => c.t === "kk" ? KK_TIMES : SITE_TIMES[c.n];
 function timesBox(c, short){
   const T = siteTimes(c); if (!T) return "";
   return `<dl class="tms"><dt>Clinic hours</dt><dd>${esc(T.h)}${T.lunch ? `<span class="muted">. Closed for lunch 1 to 2 pm</span>` : ""}</dd>
     <dt>Students arrive</dt><dd>${esc(T.arr)}</dd><dt>Students leave</dt><dd>${esc(T.lv)}${T.near ? `<span class="muted">, as the clinic is near UPM</span>` : ""}</dd></dl>
+    ${T.early && c.t === "gp" ? `<div class="muted tmsn">The clinic is near UPM, so students often arrive early. If your staff are in before opening, please let them wait inside.</div>` : ""}
     ${short || c.t === "kk" ? "" : `<div class="muted tmsn">Hours from the clinic's Google Maps listing, being confirmed with the clinic.</div>`}`;
 }
 const clinicLinks = n => (CLINIC_LINKS[n] || []).map(([l, u]) => `<a class="btn sm alt" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("");
@@ -1548,7 +1580,7 @@ const SKILL_VIDS = [
   ["Everyday clinic skills", "", [
     ["Hand hygiene", [["Hand rub", "https://www.youtube.com/watch?v=ZnSjFr6J9HI", "WHO"], ["Handwashing", "https://www.youtube.com/watch?v=3PmVJQUCm4E", "WHO"]], "Before every procedure."],
     ["Recording a 12-lead ECG", [["Recording a 12-lead ECG", "https://sites.google.com/my.shu.ac.uk/clinicalskillsrepository/recording-a-12-lead-ecg", "Sheffield Hallam University"]], "The page links a short Geeky Medics demonstration."]]],
-  ["Procedures for housemanship", "Short videos and animations to watch before supervised practice.", [
+  ["Procedural skills", "Hands-on procedures such as venepuncture, cannulation and catheterisation. Watch the demonstration before you try one under supervision, in clinic or on the ward.", [
     ["NHS Lothian Basic Clinical Skills", [["Open the Basic Clinical Skills videos", "https://www.med.scot.nhs.uk/resources/help-for-everyday/basic-clinical-skills", "NHS Lothian, for medical students and foundation doctors"]], "All the videos are on this one page:",
       [["Basic skills", ["Personal protective equipment (PPE)", "Skin preparation", "Venepuncture", "Peripheral cannulation"]],
        ["More advanced basic skills", ["Blood cultures", "Arterial blood gas sampling", "Female catheterisation", "Male catheterisation"]],
@@ -1556,7 +1588,7 @@ const SKILL_VIDS = [
     ["Nasogastric tube, intramuscular injection and oxygen", [["Tricky topics in nursing", "https://www.open.edu/openlearn/health-sports-psychology/tricky-topics-nursing", "The Open University"]], "Animations with transcripts."]]]
 ];
 function vVideos(){
-  return `<h1>Clinical skills videos</h1>${seenSummary(VID_URLS(), "videos and pages")}<p class="lede">Short demonstrations from professional bodies, universities and health services. Clinic skills come first, and the ward procedures you will need as a house officer last. Watch, then practise under supervision; local protocols and Malaysian guidelines come first.</p>
+  return `<h1>Clinical skills videos</h1>${seenSummary(VID_URLS(), "videos and pages")}<p class="lede">Short demonstrations from professional bodies, universities and health services. Clinic skills come first, procedural skills last. Watch, then practise under supervision; local protocols and Malaysian guidelines come first.</p>
     ${SKILL_VIDS.map(([cat, intro, items], ci) => acc("sv" + ci, cat, seenPill(items.flatMap(([, l]) => l.map(x => x[1]))),
       (intro ? `<p class="muted" style="margin:0 0 8px">${esc(intro)}</p>` : "") + items.map(([sk, links, note, list]) => `<div class="resg"><b>${esc(sk)}</b>${links.map(([l, u, src, len]) => seenLink(esc(l), u, `<span class="muted" style="display:block;font-weight:400;font-size:.85rem">${esc(src)}${len ? `, ${len}` : ""}</span>`)).join("")}${note ? `<div class="muted" style="margin-top:4px;font-size:.88rem">${esc(note)}</div>` : ""}${list ? list.map(([h, t]) => `<div style="margin-top:8px;font-weight:600;font-size:.9rem">${esc(h)}</div><ul class="bul" style="margin:2px 0 0;padding-left:20px">${t.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("") : ""}</div>`).join(""))).join("")}
     <section class="card"><h2>Two teaching points</h2><ul class="bul">
@@ -1858,6 +1890,10 @@ function hacBig(){
   o.querySelector("button").focus();
 }
 
+const hacLink = () => `<a href="${HAC_URL}" target="_blank" rel="noopener">HACprint 2.0</a>`;
+// an example to look at: this app declares its own AI use with HACprint 2.0
+const hacExample = () => `<div class="hacex"><p style="margin:0 0 6px"><b>See an example.</b> This app declares its own AI use with HACprint 2.0: its HAC icon, and its disclosure in About this app on the Settings tab.</p>
+  <div class="row wrapx"><button class="btn sm alt" data-act="hacBig">See this app's HAC icon</button><button class="btn sm alt" data-act="hacAbout">See its disclosure</button></div></div>`;
 const hacBtn = (t) => `<a class="btn sm" href="${HAC_URL}" target="_blank" rel="noopener">${t || "Open HACprint 2.0"}</a>`;
 const AI_LIGHT = {
   red:   ["#B3261E", "No AI"],
@@ -1876,7 +1912,7 @@ const AI_PARTS = [
 ];
 function aiPartsTable(){
   return `<table class="aitbl"><tr><th>Part</th><th>Rule</th></tr>${AI_PARTS.map(([p, d, w, c]) =>
-    `<tr><td><b>${p}</b>${w ? ` <span class="muted">${w}</span>` : ""}${d ? `<br><span class="muted">${d}</span>` : ""}</td><td>${aiDot(c)}${AI_LIGHT[c][1]}</td></tr>`).join("")}</table>
+    `<tr><td><b>${p}</b>${w ? ` <span class="muted">${w}</span>` : ""}${d ? `<br><span class="muted">${d}</span>` : ""}</td><td>${aiDot(c)}${AI_LIGHT[c][1].replace("HACprint", hacLink())}</td></tr>`).join("")}</table>
     <p class="muted" style="margin:8px 0 0">The Department does not use AI-detection software. It is unreliable, and wrongly flags people writing in a second language. Your work is checked by watching you, at precepting, and by asking you to explain your reasoning.</p>`;
 }
 const AI_RULES = [
@@ -1961,7 +1997,7 @@ function aiStudent(){
     <section class="card"><h2>In one minute</h2><ul class="bul">
       <li><b>Never put any patient detail into an AI tool.</b> Removing the name is not enough.</li>
       <li>${aiDot("red")}<b>No AI</b> in clinic, at precepting, in your logbook or in the exam.</li>
-      <li>${aiDot("amber")}<b>Case write-ups and presentation:</b> your own work first, then AI may challenge it. Declare it with HACprint 2.0.</li>
+      <li>${aiDot("amber")}<b>Case write-ups and presentation:</b> your own work first, then AI may challenge it. Declare it with ${hacLink()}.</li>
       <li>Check anything you keep against the MOH CPG, the formulary, your textbook or your supervisor. Never against another AI.</li>
       <li>If AI leads to an error, tell your supervisor the same day.</li></ul></section>` +
     acc("ai1", "Why this matters in Year 5", "",
@@ -2053,9 +2089,9 @@ function aiStaff(){
       <li>“What did you check it against, and what did that source say?”</li><li>“Talk me through it as if you had no phone.”</li></ol>
       <p class="muted">The fourth is the most informative, and precepting is built for it.</p></section>
     <section class="card"><h2>Write-ups and presentations</h2><ul class="bul"><li>The student's own reasoning comes first. AI may only critique it, on a fictional version of the case.</li>
-      <li>Where AI was used, the student declares it with HACprint 2.0: the overall disclosure summary is attached to the end of the write-up, and the HAC icon goes on the presentation's title slide. Declared use is not penalised.</li>
+      <li>Where AI was used, the student declares it with ${hacLink()}: the overall disclosure summary is attached to the end of the write-up, and the HAC icon goes on the presentation's title slide. Declared use is not penalised.</li>
       <li>In a policy-compliant write-up, every HACprint criterion should be Human only or Human-led, and Drafting Human only.</li><li>The student must produce the first draft on request.</li>
-      <li>Every reference must be one the student has opened. A made-up reference is an integrity matter.</li></ul></section>
+      <li>Every reference must be one the student has opened. A made-up reference is an integrity matter.</li></ul>${hacExample()}</section>
     <section class="card"><h2>Your own AI use</h2><ul class="bul"><li><b>Fine:</b> scheduling and administration.</li>
       <li><b>Fine, with care:</b> drafting teaching material, if you stay the author and check the clinical content. Tell students when a case or image is AI-generated.</li>
       <li><b>Not to AI:</b> marks and grades, progression and fitness-to-practise judgements, reference letters, and anything with patient-identifiable data in an unapproved tool.</li></ul></section>
@@ -2067,7 +2103,7 @@ function aiStaff(){
 }
 function hacSteps(kind){
   const wu = kind === "wu";
-  return `<p>Use HACprint 2.0, the department's Human–AI Contributorship tool, to show how much of the work was yours and how much was AI's.</p>
+  return `<p>Use ${hacLink()}, the department's Human–AI Contributorship tool, to show how much of the work was yours and how much was AI's.</p>
     <ol class="airules"><li>Open HACprint 2.0 and enter your name as the author.</li>
     <li>Under <b>Research output</b>, enter <i>${wu ? "MDR3208 case write-up" : "MDR3208 student presentation"}</i>.</li>
     <li>For each of the seven core criteria, choose the Human–AI position closest to what happened, from Human only to AI only.</li>
@@ -2075,7 +2111,7 @@ function hacSteps(kind){
     <li>Add the AI tool and the exact model or version you used.</li>
     <li>${wu ? "Press <b>Copy overall disclosure summary</b>. Paste it under this write-up on the Stamps page, then attach it to the end of your write-up: print it, or copy it out by hand." : "Press <b>Download overall HAC icon</b> and paste it on your title slide."}</li></ol>
     ${wu ? `<p class="note">For a write-up that follows the policy, expect every criterion to be <b>Human only</b> or <b>Human-led</b>. <b>Drafting</b> must be Human only, because AI never writes your write-up. Grammar and spelling help on your own text usually sits outside the HAC score.</p>` : ""}
-    <div class="row wrapx" style="margin-top:8px">${hacBtn()}</div>`;
+    <div class="row wrapx" style="margin-top:8px">${hacBtn()}</div>${hacExample()}`;
 }
 function vAI(){
   return `<h1>AI on this posting</h1><p class="lede">${isStudent() ? "When you may use AI in clinic, at precepting and in your case write-ups, and how to use it without losing what this posting is for." : "What students may and may not do with AI, and how to check their reasoning."}</p>
@@ -2135,7 +2171,7 @@ const POST_FAQ = ["About the posting", "The questions students ask most about MD
     ["How does the faculty transport work?",
      "The faculty books a vehicle for each Klinik Kesihatan and GP clinic run. The coordinator gives the pick-up time and place to your group representative the day before each clinic session, and the rep passes them on. Petaling Jaya runs leave earlier than the nearer clinics. If the transport does not come, the rep calls En Andry and tells the coordinator.", POST, [["Open Fix it", "tab:fix"]]],
     ["What time do I arrive at and leave a clinic?",
-     "Klinik Kesihatan: arrive by 8 am and leave between 4.30 and 5 pm, never before 4 pm. GP clinics: arrive by 9 am or when the clinic opens, and leave no earlier than 4.30 pm; at GP clinics near UPM, leave at or after 5 pm. For your safety, arrive after a clinic opens, not before. Each clinic's own times are on the Clinics page.", POST, [["Clinics", "more:clinics"]]],
+     "Klinik Kesihatan: arrive by 8 am and leave between 4.30 and 5 pm, never before 4 pm. GP clinics: arrive by 9 am, or when the clinic opens. Officially you stay until 5 pm; at the GP clinics further away, 4.30 pm is allowed for the trip back, but never before 4 pm. At the GP clinics near UPM, stay until 5 pm. If transport brings you before a clinic opens, wait safely; some clinics will let you wait inside. Each clinic's own times are on the Clinics page.", POST, [["Clinics", "more:clinics"]]],
     ["Who signs my attendance?",
      "Only the named site supervisor: the family medicine specialist at the Klinik Kesihatan, or the GP. At the FMC, the lecturer in charge that day signs. Morning and afternoon are signed separately, at the end of each session. Nobody may sign in the supervisor's place, and never sign for yourself or a friend. The signatures are also how site supervisors are paid.", POST],
     ["What do I hand in, and when?",
@@ -2306,6 +2342,7 @@ function vMore(){
   if (S.more === "teachtrack" && S.role === "acad") return back() + vTeachTrack();
   if (S.more === "links") return back() + vLinks();
   if (S.more === "videos") return back() + vVideos();
+  if (S.more === "fmc") return back() + vFmc();
   if (S.more === "proof" && S.role === "acad") return back() + vProof();
   if (S.more === "settings"){ S.tab = "settings"; S.more = ""; return vSettings(); }
   if (S.more === "me") return back() + (isStudent() ? vMe() : vSettings());
@@ -2323,12 +2360,13 @@ function vMore(){
     cl("c2", "Learning",
       b("faq","Family medicine FAQ","Posting rules first, then principles, the consultation, clinical reasoning, common presentations and careers") +
       b("resources","Learning resources","Lecture slides and recordings, textbooks, guidelines, websites and news") +
-      b("videos","Clinical skills videos","Glucometer, insulin pen, inhalers, blood pressure and body measurements, then ward procedures from NHS Lothian")) +
+      b("videos","Clinical skills videos","Glucometer, insulin pen, inhalers, blood pressure and body measurements, then procedural skills")) +
     cl("c3", "Assessment and forms",
       b("assess","Assessment", isStudent() ? "The five marked parts, the professionalism rating and a marks estimator" : S.role === "acad" ? "The five marked parts, pass rules and the professionalism form" : "The five marked parts, pass rules and professionalism") +
       b("links","Forms and documents", isStudent() ? "MC report, self-transport request, handbook, logbook, write-up template" : S.role === "acad" ? "Marks form, guidebook, logbook, write-up template" : "Guidebook, logbook, write-up template")) +
     cl("c5", "Department of Family Medicine, UPM",
       b("acad","Academic supervisors", isStudent() ? "The posting's lecturers: photo, qualifications, profile and CV. Your own supervisor's mobile and email" : "The posting's lecturers: photo, qualifications, profile and CV") +
+      b("fmc","Family Medicine Specialist Clinic, HSAAS","Where precepting happens: the clinic, its services and its two family medicine specialists") +
       (S.role === "acad" ? b("proof","Academic EOP exam paper proofreader","Who proofreads each group's end-of-posting exam paper, 2026 to 2030") : "")) +
     (S.role === "acad" ? cl("c0", "Department", b("teachtrack","TeachTrack","The posting's teaching load, 2025 to 2027")) : "");
 }
@@ -2344,10 +2382,11 @@ const MICON = {
   assess:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 12.5l2.2 2.2 4.8-4.8"/>',
   links:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
   acad:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4"/><path d="M21.5 9.5v5"/>',
+  fmc:'<path d="M5 21V8l7-4 7 4v13"/><path d="M3 21h18"/><path d="M9.5 21v-4h5v4"/><path d="M12 8.5v5M9.5 11h5"/>',
   proof:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8 10.5l1.8 1.8 3.2-3.4"/>',
   teachtrack:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'
 };
-const back = () => `<button class="btn sm alt" style="margin-bottom:12px" data-act="more" data-v="">Back</button>`;
+const back = () => `<button class="btn sm alt" style="margin-bottom:12px" data-act="moreBack">Back</button>`;
 
 /* ---------- view: group rep ---------- */
 const REP_FOR = [["Transport","The coordinator gives the rep the transport details the day before each clinic session. The rep passes them on to the group."],
@@ -2615,12 +2654,66 @@ function clinicPick(inSettings){
     <p class="muted" style="margin-top:0">Choose your clinic to see which students come to you, and when.</p>
     <div class="pick">${L.map(c => `<button data-act="meC" data-v="${esc(c.n)}" aria-pressed="${S.meC === c.n}">${esc(c.s)}</button>`).join("")}</div></section>`;
 }
-function clinicMine(){
-  const c = CLINICS.find(x => x.n === S.meC && x.t === S.role); if (!c) return clinicPick();
-  const t = iso(now()), runs = {};
+// each visit day of a run of students: its date, morning and/or afternoon, and the clinic's hours that day
+function visitDays(g, sess){
+  const want = new Set(); String(sess).replace(/(\d+)\s*to\s*(\d+)/g, (_, a, b) => { for (let i = +a; i <= +b; i++) want.add(i); });
+  const out = []; Object.keys((SCHED[g] || {}).days || {}).sort().forEach(d => { const its = SCHED[g].days[d].items.filter(it => it.k === "clinic" && want.has(it.n)); if (!its.length) return;
+    const isAm = it => /^\s*(7|8|9|10|11)(:\d\d)?\s*(am)?\s*to/.test(it.t); out.push({d, am: its.some(isAm), pm: its.some(it => !isAm(it))}); });
+  return out;
+}
+const hm = h => { const H = Math.floor(h), M = Math.round((h - H) * 60), p = H >= 12 && H < 24 ? "pm" : "am", h12 = H % 12 || 12; return h12 + (M ? "." + String(M).padStart(2, "0") : "") + " " + (H === 24 ? "midnight" : p).replace("12 midnight", "midnight"); };
+// estimated arrival and departure on one visit day, from the clinic's hours that day and the posting's rules
+function visitTimes(c, v){
+  const T = siteTimes(c) || {}, dow = pd(v.d).getDay(), segs = T.wk ? T.wk[dow] : null;
+  if (T.wk && !segs) return {closed: true};
+  if (c.t === "kk") return {arr: "by 8 am", lv: v.pm ? "4.30 to 5 pm, never before 4 pm" : "1 pm, end of the morning"};
+  const open = segs ? segs[0][0] : 9, all = segs && segs[0][0] === 0 && segs[0][1] === 24;
+  const arr = all ? "by 9 am" : open <= 8 ? "8 am, when it opens, or up to 9 am if travel needs it" : T.early ? `between 8 and 9 am; the clinic opens at ${hm(open)}` : open < 9 ? `${hm(open).replace(" am", "")} to 9 am` : open === 9 ? "9 am, when it opens" : `${hm(open)}, when it opens`;
+  if (!v.pm) return {arr, lv: "1 pm, end of the morning"};
+  const want = T.near ? 17 : 16.5, cover = segs && segs.find(([a, b]) => a <= want && want <= b), aft = segs && segs.find(([a, b]) => a >= 13 && a <= 15) || (segs && segs.find(([a, b]) => b > 14));
+  let lv = `${hm(want)} or later${T.near ? ", as the clinic is near UPM" : ""}`;
+  if (T.far) lv = "officially 5 pm; 4.30 pm is fine for the long trip back, never before 4 pm";
+  if (!cover && aft && aft[1] < want) lv = `${hm(aft[1])}, when the afternoon session ends${T.far ? "; never before 4 pm" : ""}`;
+  else if (segs && segs.length > 1 && cover && cover[1] - want < .25) lv = `${hm(want)}, when the afternoon session ends${T.far ? "; never before 4 pm" : ""}`;
+  const lunch = segs && segs.some(([a, b], i) => i && segs[i - 1][1] <= 13 && a >= 14) ? "Closed for lunch 1 to 2 pm" : "";
+  return {arr, lv, lunch, early: T.early && open > 8};
+}
+function visitList(c, r, compact){
+  const V = visitDays(r.g, r.s); if (!V.length) return "";
+  const co = CONFIG.contacts.coordinator;
+  return `<ul class="vdays">${V.map(v => { const x = visitTimes(c, v), dt = pd(v.d), lbl = `${DOW[dt.getDay()]} ${fmtS(dt)}`, part = v.am && v.pm ? "Full day" : v.am ? "Morning only" : "Afternoon only";
+    return `<li class="${x.closed ? "cl0" : ""}"><div class="vdh"><b>${lbl}</b><span class="muted">${part}</span></div>${x.closed
+      ? `<div class="vwarn">Your clinic is usually closed on ${DOW[dt.getDay()]}s. Please let the coordinator know if it will open for the students, or if they should go elsewhere.</div>`
+      : compact ? (v.pm ? "" : `<div class="muted" style="font-size:.88rem">Students leave at 1 pm, after the morning.</div>`)
+      : `<div class="vt"><span>Arrive</span><b>${esc(x.arr)}</b><span>Leave</span><b>${esc(x.lv)}</b></div>${x.lunch ? `<div class="muted" style="font-size:.84rem">${x.lunch}</div>` : ""}${x.early ? `<div class="muted" style="font-size:.84rem">Transport may bring them before you open. If your staff are in, please let them wait inside.</div>` : ""}`}
+      <a class="vclose" href="${msgUrl(co, `Dear Prof. Chew, ${c.n} will be closed on ${lbl} (${v.d}), when MDR3208 Group ${r.g} students are due to come. Please arrange accordingly.`)}" target="_blank" rel="noopener">Closed that day? Tell the coordinator</a></li>`; }).join("")}</ul>`;
+}
+function clinicRuns(c){
+  const runs = {};
   PEOPLE.b.filter(b => b[2] === c.n).forEach(b => { const x = PS[b[0]], k = [b[3], b[4], x.g, x.sub].join("|");
     (runs[k] || (runs[k] = {from:b[3], to:b[4], g:x.g, sub:x.sub, s:b[5], st:[]})).st.push(x); });
-  const R = Object.values(runs).sort((a,b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0);
+  return Object.values(runs).sort((a,b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0);
+}
+// My role page: the clinic's times once, under the title; then the days students come, in the card
+function roleTop(){
+  const c = CLINICS.find(x => x.n === S.meC && x.t === S.role), kk = S.role === "kk";
+  if (!c) return `<p class="lede">${kk ? "Students arrive by 8 am and leave between 4.30 and 5 pm, never before 4 pm. Each pair stays for about a week."
+    : "Students come in pairs by faculty transport. They arrive by 9 am, sometimes earlier, as transport drops them on its way. They stay until 5 pm officially: 4.30 pm is allowed, but never before 4 pm, and at clinics near UPM they stay until 5 pm."}</p>`;
+  return `<p class="lede" style="margin-bottom:4px">${kk ? "Each pair of students stays for about a week." : "Students come in pairs by faculty transport."} Times at <b>${esc(c.n)}</b>:</p><div class="rtop">${timesBox(c)}</div>`;
+}
+function roleDays(){
+  const c = CLINICS.find(x => x.n === S.meC && x.t === S.role);
+  if (!c) return `<section class="card"><h2>When students come to you</h2><p class="muted" style="margin:0 0 8px">Choose your clinic on the Today tab to see the days students come to you and the times at your clinic.</p><button class="btn sm alt" data-act="tab" data-v="today">Choose my clinic</button></section>`;
+  const t = iso(now()), R = clinicRuns(c).filter(r => r.to >= t);
+  const one = r => `<div class="run${grpState(r.g) === "tent" ? " shade" : ""}" style="margin-top:10px"><div class="row"><b class="grow">${rangeTxt(r.from, r.to)}</b>${grpState(r.g) === "tent" ? `<span class="pill tentp">Tentative</span>` : ""}</div>
+    <div class="muted">Group ${r.g}, sub-group ${r.sub}: ${r.st.length} student${r.st.length === 1 ? "" : "s"}</div>${visitList(c, r, true)}</div>`;
+  return `<section class="card"><h2>When students come to you</h2>
+    ${R.length ? one(R[0]) + (R.length > 1 ? acc("rtl", "Later visits this year", `<span class="pill">${R.length - 1}</span>`, R.slice(1).map(one).join("")) : "") : `<p class="muted">No more students this year.</p>`}
+    <p class="muted" style="margin:8px 0 0">They keep to the times above unless a day says otherwise. The students' names are on the Today tab.</p></section>`;
+}
+function clinicMine(){
+  const c = CLINICS.find(x => x.n === S.meC && x.t === S.role); if (!c) return clinicPick();
+  const t = iso(now()), R = clinicRuns(c);
   const run = (r, i) => { const on = r.from <= t && t <= r.to, done = r.to < t, st = grpState(r.g);
     const ns = nSess(r.s), mate = [...new Set(PEOPLE.b.filter(b => b[2] !== c.n && b[3] === r.from && r.st.some(x => x.i === b[0])).map(b => b[2]))];
     return `<div class="run${done ? " past" : ""}${i % 2 ? "" : " alt"}${st === "tent" ? " shade" : ""}"><div class="row"><b class="grow">${rangeTxt(r.from, r.to)}</b>${on ? `<span class="pill due">With you now</span>` : done ? `<span class="pill done">Done</span>` : st === "tent" ? `<span class="pill tentp">Tentative</span>` : ""}</div>
@@ -2632,7 +2725,7 @@ function clinicMine(){
     <section class="card"><div class="row"><h2 class="grow">Students coming to you</h2><span class="pill tentp">Estimated</span></div>
       <p class="muted" style="margin:0 0 6px">For the four groups of ${CONFIG.session}. Visits in groups whose final timetable is not out yet are shaded and may change.</p>
       <div class="kpis two"><div class="kpi"><b>${n}</b><span>students in ${CONFIG.session}</span></div><div class="kpi"><b>${ns}</b><span>sessions in ${CONFIG.session}</span>${nsDone ? `<small>${nsDone} done so far</small>` : ""}</div></div>
-      <p class="muted" style="margin:6px 0 4px">A session is one morning or one afternoon, so a full day with students counts as 2 sessions. The honorarium is paid for each session you sign on the attendance sheet.</p>
+            <p class="muted" style="margin:6px 0 4px">A session is one morning or one afternoon, so a full day with students counts as 2 sessions. The honorarium is paid for each session you sign on the attendance sheet.</p>
       ${cur.length ? cur.map(run).join("") : `<p class="muted">No more students this year.</p>`}
       ${past.length ? acc("cpast", "Earlier this year", `<span class="pill">${past.length}</span>`, past.map(run).join("")) : ""}
       <p class="muted" style="margin:10px 0 0">From the posting roster. Swaps agreed later may not show. ${CONFIG.timetableNote}</p></section>`;
@@ -2678,7 +2771,7 @@ function vSupToday(){
 }
 function vRole(){
   const C = CONFIG.contacts;
-  if (S.role === "kk") return `<h1>Your role at the Klinik Kesihatan</h1><p class="lede">Students join you from 8:00 am to 5:00 pm. Each pair stays for about a week.</p>
+  if (S.role === "kk") return `<h1>Your role at the Klinik Kesihatan</h1>${roleTop()}
     <section class="card ink"><h2>Your signature is the record</h2><ul class="bul"><li>Only you, as the officially appointed site clinical supervisor, can sign the students' attendance.</li>
     <li>Sign every session separately: once for the morning, once for the afternoon.</li><li>Your claim is calculated from the sessions you signed.</li>
     <li>A session you are absent for cannot be signed by anyone else, and is not paid.</li></ul></section>
@@ -2689,7 +2782,7 @@ function vRole(){
     <section class="card"><h2>On their last day</h2><p>Complete "Assessment of practice attachment: Government Health Clinic" in each logbook. Five items, 25 marks. The rubric is under Rubrics.</p>
     <div class="row wrapx"><button class="btn sm" data-act="tab" data-v="score">Open the scorer</button>${doc("logbook","See the logbook")}${doc("svGuide","Supervisor guidebook")}</div></section>
     <section class="card"><h2>Tell us early</h2><p>Students are told to message you, their academic supervisor and the coordinator if they are absent, late or have a problem.</p><p>If you will be away, let the coordinator know as soon as you can so the students can be redirected. A student's absence without reason, lateness or conduct that concerns you: contact the coordinator the same day.</p><p>What you report feeds the student's Professionalism Assessment, which the academic supervisor completes.</p><div class="row wrapx"><a class="btn alt" href="tel:${C.coordinator.tel}">Call ${esc(C.coordinator.name)}</a><button class="btn sm alt" data-act="more" data-v="prof">What to report</button></div></section>`;
-  if (S.role === "gp") return `<h1>Your role at the GP clinic</h1><p class="lede">Students come in pairs by faculty transport and stay until 5:00 pm.</p>
+  if (S.role === "gp") return `<h1>Your role at the GP clinic</h1>${roleTop()}
     <section class="card ink"><h2>Your signature is the record</h2><ul class="bul"><li>Only you, as the officially appointed site clinical supervisor, can sign the students' attendance.</li>
     <li>Sign every session separately: once for the morning, once for the afternoon.</li><li>Your claim is calculated from the sessions you signed.</li>
     <li>A session you are absent for cannot be signed by anyone else, and is not paid.</li></ul></section>
@@ -2804,6 +2897,30 @@ function viewHtml(){
 }
 // refresh one part of the page (a result line) without rebuilding the inputs, so the cursor stays where the user is typing
 function refreshPart(id){ const tmp = document.createElement("div"); tmp.innerHTML = viewHtml(); const a = document.getElementById(id), b = tmp.querySelector("#" + id); if (a && b) a.innerHTML = b.innerHTML; }
+/* ---------- in-app back: the phone's back button or swipe goes to the previous screen, and a jump from one tab to another shows "Back to ..." ---------- */
+const MORE_NAMES = {ai:"AI on this posting", me:"Identify yourself", calendar:"Posting calendar", clinics:"Clinics", faq:"Family medicine FAQ", resources:"Learning resources", videos:"Clinical skills videos",
+  assess:"Assessment", links:"Forms and documents", acad:"Academic supervisors", fmc:"Family Medicine Specialist Clinic", proof:"EOP proofreader", teachtrack:"TeachTrack", prof:"Professionalism", settings:"Settings"};
+const navNow = () => ({tab: S.tab, more: S.tab === "more" ? (S.more || "") : ""});
+const sameNav = (a, b) => !!a && !!b && a.tab === b.tab && (a.more || "") === (b.more || "");
+const navName = n => n.tab === "more" && n.more ? (MORE_NAMES[n.more] || "the previous page") : ((tabsFor().find(t => t[0] === n.tab) || [])[1] || "the previous page");
+const NAV = {cur: null, pop: false, src: "", y: 0};
+function navAfterRender(){
+  const n = navNow();
+  try {
+    if (!NAV.cur){ history.replaceState(Object.assign({}, n, {i: 0, y: 0}), ""); NAV.cur = Object.assign({}, n, {i: 0}); return; }
+    if (sameNav(n, NAV.cur)) return;
+    if (NAV.pop){ NAV.pop = false; NAV.cur = Object.assign({}, n, {i: history.state ? history.state.i : 0}); return; }
+    history.replaceState(Object.assign({}, history.state, {y: NAV.y}), "");
+    const prev = {tab: NAV.cur.tab, more: NAV.cur.more}, i = (NAV.cur.i || 0) + 1;
+    history.pushState(Object.assign({}, n, {i, y: 0, prev, from: NAV.src === "content" && prev.tab !== n.tab ? prev : null}), "");
+    NAV.cur = Object.assign({}, n, {i});
+  } catch(e) {}
+}
+function navChip(view){
+  const st = history.state; if (!st || !st.from || !sameNav(st, navNow())) return;
+  view.insertAdjacentHTML("afterbegin", `<button class="navback" data-act="goBack"><span aria-hidden="true">←</span> Back to ${esc(navName(st.from))}</button>`);
+}
+window.addEventListener("popstate", e => { const st = e.state; if (!st || !st.tab) return; NAV.pop = true; S.tab = st.tab; S.more = st.more || ""; save(); render(); requestAnimationFrame(() => window.scrollTo(0, st.y || 0)); });
 function render(){
   const top = $("#top"), view = $("#view"), nav = $("#tabs");
   view.querySelectorAll("details[data-acc]").forEach(d => d.open ? UI.open.add(d.dataset.acc) : UI.open.delete(d.dataset.acc));
@@ -2815,6 +2932,7 @@ function render(){
   view.innerHTML = viewHtml();
   highlightMe(view);
   view.querySelectorAll("canvas.hacimg").forEach(cv => drawAppHac(cv, Math.round(96 * (devicePixelRatio || 1))));
+  navAfterRender(); navChip(view);
 }
 function change(fn){
   const before = isStudent() ? stamps().map(s => s[1] >= 1) : null;
@@ -2871,7 +2989,11 @@ document.addEventListener("click", ev => { const l = ev.target.closest("a[data-s
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, v = b.dataset.v, k = b.dataset.k;
+  NAV.y = window.scrollY; NAV.src = b.closest("#tabs") ? "tabbar" : "content";
+  if (a === "goBack"){ history.back(); return; }
+  if (a === "moreBack"){ const st = history.state; if (st && st.prev && st.prev.tab === "more" && !st.prev.more) history.back(); else { S.more = ""; save(); render(); window.scrollTo(0, 0); } return; }
   if (a === "hacBig"){ hacBig(); return; }
+  if (a === "hacAbout"){ S.tab = "settings"; UI.open.add("hacprof"); save(); render(); scrollTo(0, 0); const h = document.querySelector(".hacb"); if (h) setTimeout(() => h.scrollIntoView({block: "start", behavior: "smooth"}), 60); return; }
   if (a === "unsee"){ seenSet(b.dataset.u, false); return; }
   if (a === "ttUnlock"){ const code = $("#ttc").value; UI.tmp.ttc = code; b.disabled = true; b.textContent = "Opening"; const ok = await unlockTT(code);
     if (ok){ S.ttCode = code; UI.ttErr = ""; UI.tmp.ttc = ""; save(); } else UI.ttErr = code.trim() ? "That passcode did not open it. Check it with the coordinator." : "Type the department passcode."; render(); }
