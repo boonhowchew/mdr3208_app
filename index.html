@@ -536,7 +536,7 @@ mark.me{background:var(--due);color:var(--ondue);border-radius:4px;padding:0 3px
 const CONFIG = {
   session: "2026/27",
   built: "3 December 2026",
-  version: "1.4",
+  version: "1.5",
   created: "30 November 2026",
   updated: "17 December 2026",
   curator: "Prof. Dr Chew Boon How",
@@ -566,6 +566,8 @@ const CONFIG = {
     sharps:        "https://drive.google.com/file/d/1DbrXD8YtvW1AVsV9J_8Yy-HPwsvbFMKD/view",
     selfTransport: "https://docs.google.com/spreadsheets/d/1MoEOjqT2Efqu5gEAiICrR3y9X9jM-TYY/edit?gid=1926451482#gid=1926451482",
     cwuTemplate:   "https://docs.google.com/document/d/16dnj2ZLDTHSRbT4oCeBIl1mtc8AMqhIm/edit?usp=sharing&ouid=108300367172666668375&rtpof=true&sd=true",
+    pptHsaas:      "https://docs.google.com/presentation/d/1_myeqPv7Jflakqk_4hEotBmLcNkmZS07/edit?usp=sharing&ouid=108300367172666668375&rtpof=true&sd=true",
+    pptWeLove:     "https://docs.google.com/presentation/d/1a5C272YqpF1qGsHzuuIm81d0waYaetht/edit?usp=sharing&ouid=108300367172666668375&rtpof=true&sd=true",
     handbook:      "https://drive.google.com/file/d/151mupM5x7HGJ1vvwqvLJtx2C6P_4bkuf/view?usp=share_link",
     logbook:       "https://drive.google.com/file/d/1EhdKVj_FT2jGbT1VvBXafO5moCTK6Cnw/view?usp=share_link",
     svGuide:       "https://drive.google.com/file/d/1dK8bE2zL61ml_dMpeK_2p0h6nxFnhG-V/view?usp=share_link",
@@ -1217,7 +1219,7 @@ function vJourney(){
     (R && R.sp ? `<p class="note"><b>Your topic: ${esc(R.sp.topic)}</b><br>${esc(R.sp.slot)}, ${longDay(pd(R.sp.date))}, ${R.sp.half === "AM" ? "morning" : "afternoon"}${R.sp.with.length ? "<br>With " + esc(R.sp.with.join(" and ")) : ""}${R.sp.lecturer ? "<br>Lecturer: " + esc(R.sp.lecturer) : ""}</p>` : "") +
     tick("done.sp1","Topic agreed with my group of two or three") +
     tick("done.sp2","Slides built around a case","30 slides at most, 18-point type or larger, evidence-based sources.") +
-    tick("done.spHac","AI declared: HAC icon on the title slide", `If you used AI, download the overall HAC icon from <a href="${HAC_URL}" target="_blank" rel="noopener">HACprint 2.0</a> and paste it on your title slide. Skip this if you used no AI.`) +
+    tick("done.spHac","AI declared: HAC icon on slide 2", `If you used AI, download the overall HAC icon from <a href="${HAC_URL}" target="_blank" rel="noopener">HACprint 2.0</a> and paste it over the sample on slide 2 of the UPM presentation template (Forms and documents). No AI used? Delete the sample and write “No AI tool was used.”`) +
     tick("done.sp3","Presented, with every member speaking","20 minutes, then 10 minutes of questions.") +
     tick("done.sp4","Slides submitted","File name: Topic_Group.") + asl());
   h += acc("j10","Attachment assessments", donePill(st[9][1]) + ` <span class="pill">worth 20%</span>`,
@@ -1769,6 +1771,7 @@ function vLinks(){
   const docs = (st ? a(L.handbook,"Student handbook","What the posting covers and what is expected of you") : a(L.svGuide,"Supervisor guidebook","Teaching, sign-offs and assessment for supervisors"))
     + a(L.logbook,"Logbook","The Senior Family Medicine section holds every page to be signed")
     + a(L.cwuTemplate,"Case write-up template","The order, the rules and the clinical pharmacology table")
+    + `<div class="linkbox" style="padding:10px 16px 12px"><b style="display:block;font-weight:900;margin-bottom:6px">Presentation templates</b><span class="muted" style="display:block;font-weight:700;font-size:.9em">Official UPM slides. Slide 2 is for your HAC icon if you used AI</span><div class="row wrapx"><a class="btn sm alt" href="${L.pptHsaas}" target="_blank" rel="noopener">HSAAS</a><a class="btn sm alt" href="${L.pptWeLove}" target="_blank" rel="noopener">We Love UPM</a></div></div>`
     + (ac ? a(L.handbook,"Student handbook","What your supervisees have been told") : "");
   return `<h1>Forms and documents</h1><p class="lede">Sign in with your UPM account if a link asks you to.</p>
     ${forms ? `<h2 style="margin:6px 0 10px">Forms</h2>${forms}` : ""}
@@ -1879,6 +1882,7 @@ function vSettings(){
 /* ---------- view: AI on this posting (MDR3208 AI Use Policy v1.0) ---------- */
 // Release notes shown under About this app (newest first)
 const UPDATES = [
+  ["1.5", "17 December 2026", ["Official UPM presentation templates (HSAAS and We Love UPM) in Forms and documents, with slide 2 for the HAC icon. The HAC icon now goes on slide 2, not the title slide."]],
   ["1.4", "17 December 2026", ["The case write-up template now opens the revised version, with the AI use declaration and the HACprint disclosure (Item 17)."]],
   ["1.3", "9 December 2026", ["New on the More tab: Glossary of family medicine, with search and A to Z. Terms and jargon from the textbook, Murtagh and the lectures; terms often written wrongly; prescription abbreviations; and the laws a family doctor meets.", "Murtagh links now open the book on AccessWorldMed.", "About this app now lists the updates."]],
   ["1.1 and 1.2", "2 and 3 December 2026", ["Family medicine FAQ improved with Murtagh and checked against current sources.", "Family Medicine Specialist Clinic page with the person-in-charge roster; EOP exam paper proofreader page for lecturers.", "Arrival and leaving times for each clinic, and the course assistant's photo.", "A full check of every page and button."]],
@@ -2091,7 +2095,7 @@ function aiStudent(){
       <p class="muted">A declaration is a record of your judgement, not a confession. Declared use is not penalised.</p>`) +
     acc("ai6p", "AI and your presentation", `<span class="pill">Slides</span>`,
       `<p>The same rule as the write-up: your own case analysis, differential and management plan first. AI may then check your structure, suggest counter-arguments, improve slide clarity, or suggest what a discussant might ask. It may not produce the case analysis, the differential or the plan.</p>
-      <ul class="bul"><li><b>Declare it with the HAC icon.</b> Make your HACprint as for a write-up, with the research output set to <i>MDR3208 student presentation</i>, then press <b>Download overall HAC icon</b> and paste the icon on your title slide.</li>
+      <ul class="bul"><li><b>Declare it with the HAC icon.</b> Make your HACprint as for a write-up, with the research output set to <i>MDR3208 student presentation</i>, then press <b>Download overall HAC icon</b> and paste the icon on slide 2 of the UPM presentation template, over the sample.</li>
       <li>Label any AI-generated image or diagram on the slide where it appears.</li><li>No real patient details or photographs on any slide, AI or not.</li></ul>
       <div class="row wrapx" style="margin-top:8px">${hacBtn()}</div>`) +
     acc("ai7", "Logbook, and when something goes wrong", "",
@@ -2117,7 +2121,7 @@ function aiStaff(){
       <li>“What did you check it against, and what did that source say?”</li><li>“Talk me through it as if you had no phone.”</li></ol>
       <p class="muted">The fourth is the most informative, and precepting is built for it.</p></section>
     <section class="card"><h2>Write-ups and presentations</h2><ul class="bul"><li>The student's own reasoning comes first. AI may only critique it, on a fictional version of the case.</li>
-      <li>Where AI was used, the student declares it with ${hacLink()}: the overall disclosure summary is attached to the end of the write-up, and the HAC icon goes on the presentation's title slide. Declared use is not penalised.</li>
+      <li>Where AI was used, the student declares it with ${hacLink()}: the overall disclosure summary is attached to the end of the write-up, and the HAC icon goes on slide 2 of the presentation. Declared use is not penalised.</li>
       <li>In a policy-compliant write-up, every HACprint criterion should be Human only or Human-led, and Drafting Human only.</li><li>The student must produce the first draft on request.</li>
       <li>Every reference must be one the student has opened. A made-up reference is an integrity matter.</li></ul>${hacExample()}</section>
     <section class="card"><h2>Your own AI use</h2><ul class="bul"><li><b>Fine:</b> scheduling and administration.</li>
@@ -2137,7 +2141,7 @@ function hacSteps(kind){
     <li>For each of the seven core criteria, choose the Human–AI position closest to what happened, from Human only to AI only.</li>
     <li>Record your human verification (Strong, Partial or Limited) and what you checked. Under <b>Integrity and final accountability</b>, confirm only if no patient information went into any AI tool.</li>
     <li>Add the AI tool and the exact model or version you used.</li>
-    <li>${wu ? "Press <b>Copy overall disclosure summary</b>. Paste it under this write-up on the Stamps page, then attach it to the end of your write-up: print it, or copy it out by hand." : "Press <b>Download overall HAC icon</b> and paste it on your title slide."}</li></ol>
+    <li>${wu ? "Press <b>Copy overall disclosure summary</b>. Paste it under this write-up on the Stamps page, then attach it to the end of your write-up: print it, or copy it out by hand." : "Press <b>Download overall HAC icon</b> and paste it on slide 2 of the UPM presentation template, over the sample."}</li></ol>
     ${wu ? `<p class="note">For a write-up that follows the policy, expect every criterion to be <b>Human only</b> or <b>Human-led</b>. <b>Drafting</b> must be Human only, because AI never writes your write-up. Grammar and spelling help on your own text usually sits outside the HAC score.</p>` : ""}
     <div class="row wrapx" style="margin-top:8px">${hacBtn()}</div>${hacExample()}`;
 }
@@ -2430,7 +2434,7 @@ function vMore(){
       b("videos","Clinical skills videos","Glucometer, insulin pen, inhalers, blood pressure and body measurements, then procedural skills")) +
     cl("c3", "Assessment and forms",
       b("assess","Assessment", isStudent() ? "The five marked parts, the professionalism rating and a marks estimator" : S.role === "acad" ? "The five marked parts, pass rules and the professionalism form" : "The five marked parts, pass rules and professionalism") +
-      b("links","Forms and documents", isStudent() ? "MC report, self-transport request, handbook, logbook, write-up template" : S.role === "acad" ? "Marks form, guidebook, logbook, write-up template" : "Guidebook, logbook, write-up template")) +
+      b("links","Forms and documents", isStudent() ? "MC report, self-transport request, handbook, logbook, write-up and presentation templates" : S.role === "acad" ? "Marks form, guidebook, logbook, write-up and presentation templates" : "Guidebook, logbook, write-up and presentation templates")) +
     cl("c5", "Department of Family Medicine, UPM",
       b("acad","Academic supervisors", isStudent() ? "The posting's lecturers: photo, qualifications, profile and CV. Your own supervisor's mobile and email" : "The posting's lecturers: photo, qualifications, profile and CV") +
       b("fmc","Family Medicine Specialist Clinic, HSAAS","Where precepting happens: the clinic, its services and its two family medicine specialists") +
